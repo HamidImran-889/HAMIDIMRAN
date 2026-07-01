@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase | Modern Shopping Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020205;
+      --surface: #0f1224;
+      --surface-strong: #141832;
+      --text: #eef2ff;
+      --muted: #a5b4fc;
+      --primary: #7c3aed;
+      --primary-soft: rgba(124, 58, 237, 0.16);
+      --accent: #93c5fd;
+      --success: #22c55e;
+      --border: #2c2f48;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      font-family: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(124, 58, 237, 0.18), transparent 18%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.14), transparent 20%),
+        linear-gradient(180deg, #020205 0%, #07090f 100%);
+      color: var(--text);
+      line-height: 1.65;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(3rem, 5vw, 4.4rem);
+      line-height: 0.95;
+    }
+
+    .hero-copy p {
+      max-width: 580px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .button {
+      border: none;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 16px 26px;
+      font-weight: 600;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+      box-shadow: 0 18px 40px rgba(79, 70, 229, 0.14);
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+    }
+
+    .button.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      min-height: 420px;
+      background: linear-gradient(180deg, rgba(79, 70, 229, 0.12), rgba(124, 58, 237, 0.06));
+      box-shadow: var(--shadow);
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(79, 70, 229, 0.18), transparent 18%),
+        radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.16), transparent 16%);
+      pointer-events: none;
+    }
+
+    .hero-card {
+      position: absolute;
+      inset: 24px;
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.12);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 26px;
+    }
+
+    .hero-card figure {
+      margin: 0;
+      min-height: 260px;
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-card img {
+      width: 100%;
+      max-width: 280px;
+      display: block;
+    }
+
+    .hero-card .details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .hero-card .details span {
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #7c3aed;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-card .details h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      line-height: 1.05;
+    }
+
+    .hero-card .details p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero-card .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .feature-grid,
+    .highlight-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-bottom: 42px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 26px;
+      border: 1px solid transparent;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79, 70, 229, 0.16);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .product-listing {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79, 70, 229, 0.14);
+    }
+
+    .product-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-info h4 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .product-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      color: var(--text);
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .hero-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .highlight-grid {
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 52px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .highlight-card h3 {
+      margin-top: 0;
+    }
+
+    .testimonial-section {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(124, 58, 237, 0.16);
+      border-radius: 32px;
+      padding: 42px 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial {
+      background: rgba(15, 23, 42, 0.92);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 220px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .testimonial p {
+      margin: 0;
+      color: #d6dcff;
+      flex: 1;
+    }
+
+    .testimonial .author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .testimonial strong {
+      display: block;
+      color: var(--text);
+    }
+
+    .newsletter {
+      background: rgba(15, 23, 42, 0.98);
+      border-radius: 28px;
+      padding: 42px 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      border: 1px solid rgba(124, 58, 237, 0.18);
+      box-shadow: var(--shadow);
+    }
+
+    .newsletter input {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .newsletter button {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .footer {
+      margin-top: 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .footer a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .radio-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-strong);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .radio-item:hover {
+      border-color: rgba(79, 70, 229, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .radio-item input {
+      accent-color: #4f46e5;
+    }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .highlight-grid,
+      .newsletter {
+        grid-template-columns: 1fr;
+      }
+
+      .product-listing {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero,
+      .feature-grid,
+      .testimonial-section,
+      .product-listing {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        justify-content: center;
+      }
+
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a href="#" class="brand">
+        <div class="brand-mark">SE</div>
+        <div>
+          <div style="font-weight:800; font-size:1.05rem;">ShopEase</div>
+          <div style="font-size:0.9rem; color: var(--muted);">Premium marketplace for modern living</div>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#collections">Collections</a>
+        <a href="#products">Products</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#newsletter">Subscribe</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="tag">Trusted shopping crafted for you</span>
+        <h1>Discover premium products made to elevate your everyday.</h1>
+        <p>From elevated lifestyle essentials to inspired tech, ShopEase offers a refined selection with premium service, transparent pricing in PKR, and exceptional delivery reliability.</p>
+        <div class="hero-actions">
+          <button class="button primary">Shop Best Sellers</button>
+          <button class="button secondary">Explore Categories</button>
+        </div>
+        <div class="hero-badges">
+          <div class="hero-badge">
+            <strong>24/7 Support</strong>
+            <span>Live help all day</span>
+          </div>
+          <div class="hero-badge">
+            <strong>Free shipping</strong>
+            <span>On all orders above Rs 21,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80" alt="Featured product" />
+          </figure>
+          <div class="details">
+            <span>Featured</span>
+            <h2>Eco-friendly travel kit</h2>
+            <p>Premium quality essentials designed for modern travelers and daily commuters.</p>
+            <div class="badge">Up to 20% off</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-grid" id="collections">
+      <article class="feature-card">
+        <h3>Curated Collections</h3>
+        <p>Discover premium categories crafted for discerning customers who value design, quality, and a seamless shopping journey.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Fast Delivery</h3>
+        <p>Experience reliable, express delivery and real-time tracking across Pakistan, backed by attentive customer care.</p>
+      </article>
+      <article class="feature-card">
+        <h3>Quality Guarantee</h3>
+        <p>Each item is hand-selected for premium performance and refined craftsmanship, with hassle-free returns available.</p>
+      </article>
+    </section>
+
+    <section class="product-listing" id="products">
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80" alt="Smart speaker" />
+        <div class="product-info">
+          <h4>Smart speaker</h4>
+          <p>Voice-activated speaker with immersive sound and seamless home integration.</p>
+          <div class="price-row">
+            <span class="price">Rs 36,120</span>
+            <span class="tag">Top seller</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1495121605193-b116b5b9c5d2?auto=format&fit=crop&w=800&q=80" alt="Desk setup" />
+        <div class="product-info">
+          <h4>Minimal desk set</h4>
+          <p>A complete workspace upgrade with premium materials and clean, modern styling.</p>
+          <div class="price-row">
+            <span class="price">Rs 50,120</span>
+            <span class="tag">New arrival</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1555685812-4b7438b6d6a7?auto=format&fit=crop&w=800&q=80" alt="Athletic sneakers" />
+        <div class="product-info">
+          <h4>Performance sneakers</h4>
+          <p>Lightweight footwear built for comfort, support, and day-long performance.</p>
+          <div class="price-row">
+            <span class="price">Rs 27,720</span>
+            <span class="tag">Limited stock</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=80" alt="Home fragrance" />
+        <div class="product-info">
+          <h4>Signature scent</h4>
+          <p>Hand-poured candles and diffusers crafted to refresh your home environment.</p>
+          <div class="price-row">
+            <span class="price">Rs 12,600</span>
+            <span class="tag">Best value</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="highlight-grid">
+      <div class="highlight-card">
+        <h3>Why ShopEase?</h3>
+        <p>We combine seamless navigation, curated product stories, and fast delivery so shopping feels effortless. Every checkout is backed by our satisfaction-first policy.</p>
+        <div class="radio-list">
+          <label class="radio-item">
+            <input type="radio" name="benefit" checked />
+            <span>Premium selection</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="benefit" />
+            <span>Unlimited support</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="benefit" />
+            <span>Secure payments</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="benefit" />
+            <span>Easy returns</span>
+          </label>
+        </div>
+      </div>
+      <div class="highlight-card">
+        <h3>Featured savings</h3>
+        <p>Shop seasonal bundles and enjoy exclusive discounts when you buy more. Save on essentials across home, lifestyle, and wellness collections.</p>
+        <div style="display:grid; gap:16px; margin-top:18px;">
+          <div class="feature-card">
+            <h3>Bundle deals</h3>
+            <p>Save 18% on curated sets selected by our product team.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Member perks</h3>
+            <p>Enjoy early access and bonus rewards with every purchase.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonial-section" id="reviews">
+      <article class="testimonial">
+        <p>“ShopEase made it easy to upgrade my home office. Delivery was faster than expected, and everything arrived perfectly packaged.”</p>
+        <div class="author">
+          <div class="author-avatar">AM</div>
+          <div>
+            <strong>Alex Morgan</strong>
+            <span>Creative Director</span>
+          </div>
+        </div>
+      </article>
+      <article class="testimonial">
+        <p>“The product selection is thoughtful and the checkout experience felt premium. I’ll definitely shop here again for holiday gifts.”</p>
+        <div class="author">
+          <div class="author-avatar">KL</div>
+          <div>
+            <strong>Kira Lee</strong>
+            <span>Design Lead</span>
+          </div>
+        </div>
+      </article>
+      <article class="testimonial">
+        <p>“Everything about the brand feels polished — from the website to the delivery updates. Their customer support team was very helpful.”</p>
+        <div class="author">
+          <div class="author-avatar">RJ</div>
+          <div>
+            <strong>Ryan James</strong>
+            <span>Product Manager</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div>
+        <h3>Stay ahead of every launch.</h3>
+        <p>Subscribe for VIP access to new collections, exclusive offers, and premium shopping updates in PKR.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+        <label for="email" style="font-weight:600; color: var(--text);">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" required />
+        <button class="button primary" type="submit">Subscribe now</button>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <div>© 2026 ShopEase. Trusted premium shopping in Pakistan.</div>
+      <div>
+        <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Support</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
